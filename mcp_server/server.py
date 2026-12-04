@@ -45,7 +45,10 @@ def assess_due_diligence(payload: dict) -> dict:
     Returns:
         三维得分、综合分、等级、一票降档标记、未闭环归集与建议。
     """
-    return assess(payload)
+    try:
+        return assess(payload)
+    except Exception as exc:  # 兜底：异常结构化返回，不抛穿 stdio 通道
+        return {"ok": False, "error": f"assess failed: {exc}"}
 
 
 @mcp.tool()

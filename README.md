@@ -17,7 +17,9 @@ due-diligence-meta/
 ├── dd_meta/            # SDK 包
 │   ├── __init__.py
 │   ├── model.py        # 信号/证据/权重/等级常量
-│   └── assessor.py     # 评分、分级、未闭环归集
+│   ├── assessor.py     # 评分、分级、未闭环归集
+│   ├── report.py       # 报告文本 / Markdown 格式化
+│   └── cli.py          # 命令行入口
 ├── mcp_server/
 │   └── server.py       # MCP stdio 服务
 ├── skill/
@@ -65,11 +67,38 @@ python3 -m mcp_server.server
 - `assess_due_diligence(payload: dict)` — 三维评估，返回得分、等级、封顶标记与建议；
 - `get_rubric()` — 返回评分口径、取值范围与等级定义。
 
+### 命令行 CLI
+
+```bash
+# 文本摘要（默认）
+python3 -m dd_meta.cli -i payload.json
+
+# Markdown 报告写入文件
+python3 -m dd_meta.cli -i payload.json -f markdown -o report.md
+
+# 结构化 JSON 输出
+python3 -m dd_meta.cli -i payload.json -f json
+```
+
+退出码：`0` 评估成功；`1` 评估未通过（输入被拒）；`2` 输入文件缺失或 JSON 解析失败。
+
+### 报告格式化（SDK）
+
+```python
+from dd_meta import assess, render_text, render_markdown
+
+result = assess(payload)
+print(render_text(result))        # 纯文本摘要
+print(render_markdown(result))    # Markdown 报告
+```
+
 ### 运行测试
 
 ```bash
 python3 -m pytest tests/ -q
 ```
+
+CI：推送 `main` 或提 PR 时，GitHub Actions 在 Python 3.10 / 3.11 / 3.12 自动跑测试（`.github/workflows/test.yml`）。
 
 ## 输入字段
 

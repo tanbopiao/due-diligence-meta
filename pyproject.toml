@@ -19,6 +19,7 @@ dev = ["pytest>=7"]
 
 [project.scripts]
 dd-mcp-server = "mcp_server.server:main"
+dd-meta = "dd_meta.cli:main"
 
 [tool.setuptools]
 packages = ["dd_meta", "mcp_server"]

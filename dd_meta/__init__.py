@@ -8,9 +8,11 @@
 """
 from .assessor import assess, score_dimension, grade, has_cap_block, rubric
 from .model import SIGNAL_SCORE, EVIDENCE_FACTOR, WEIGHTS
+from .report import render_text, render_markdown
 
 __version__ = "1.0.0"
 __all__ = [
     "assess", "score_dimension", "grade", "has_cap_block", "rubric",
+    "render_text", "render_markdown",
     "SIGNAL_SCORE", "EVIDENCE_FACTOR", "WEIGHTS", "__version__",
 ]

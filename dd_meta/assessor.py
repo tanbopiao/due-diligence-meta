@@ -74,15 +74,21 @@ def assess(payload: Dict[str, Any]) -> Dict[str, Any]:
           "unclosed": [{"item": ..., "blocker": ..., "material": ...}]
         }
     """
+    if not isinstance(payload, dict):
+        return {"ok": False, "error": "payload must be an object/dict"}
     purpose = payload.get("purpose", "business")
     if purpose not in WEIGHTS:
         return {"ok": False, "error": f"unknown purpose: {purpose}"}
     weights = WEIGHTS[purpose]
     dims = payload.get("dimensions", {})
+    if not isinstance(dims, dict):
+        dims = {}
 
     dim_scores: Dict[str, Any] = {}
     for key in ("tech", "team", "biz"):
         d = dims.get(key, {})
+        if not isinstance(d, dict):
+            d = {}
         r = score_dimension(d.get("signal", "empty"), d.get("evidence", "unverified"))
         if not r["ok"]:
             return {"ok": False, "error": r["error"]}
@@ -90,6 +96,8 @@ def assess(payload: Dict[str, Any]) -> Dict[str, Any]:
 
     composite = round(sum(dim_scores[k]["score"] * weights[k] for k in weights), 1)
     unclosed = payload.get("unclosed", [])
+    if not isinstance(unclosed, list):
+        unclosed = [str(unclosed)]
     capped, cap_items = has_cap_block(unclosed)
     level = grade(composite, capped)
 
