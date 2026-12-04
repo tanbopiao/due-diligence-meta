@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dd-meta"
+version = "1.0.0"
+description = "企业尽调元法则体系：技术底座/团队/商业化三维核验、评分分级与未闭环归集"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "火斗云智AIOS" }]
+keywords = ["due-diligence", "assessment", "mcp", "agent", "risk"]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.30"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+dd-mcp-server = "mcp_server.server:main"
+
+[tool.setuptools]
+packages = ["dd_meta", "mcp_server"]
